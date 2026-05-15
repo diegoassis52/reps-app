@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reps — Controle de Mensalidades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --bg4: #222222;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #f0ede8;
+    --text2: #8a8580;
+    --text3: #555250;
+    --accent: #c8f135;
+    --accent-dim: rgba(200,241,53,0.12);
+    --accent-dark: #a8cc1a;
+    --red: #ff5b5b;
+    --red-dim: rgba(255,91,91,0.1);
+    --amber: #f5a623;
+    --amber-dim: rgba(245,166,35,0.1);
+    --green: #c8f135;
+    --green-dim: rgba(200,241,53,0.1);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-pill: 100px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
+
+  /* layout */
+  .shell {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+    background: var(--accent);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .brand-mark i {
+    color: #0a0a0a;
+    font-size: 22px;
+  }
+
+  .brand-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .brand-tag {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 1px;
+    font-weight: 300;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border2);
+    background: var(--bg3);
+    color: var(--text2);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    background: var(--bg4);
+    color: var(--text);
+    border-color: var(--border2);
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: #0a0a0a;
+    border-color: var(--accent);
+    font-weight: 500;
+  }
+
+  .btn-accent:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: #0a0a0a;
+  }
+
+  .btn-wpp {
+    background: #1fad5c;
+    color: #fff;
+    border-color: #1fad5c;
+    font-size: 12px;
+    padding: 7px 12px;
+  }
+
+  .btn-wpp:hover { background: #178a49; border-color: #178a49; color: #fff; }
+
+  /* month bar */
+  .month-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 18px;
+    margin-bottom: 1.5rem;
+  }
+
+  .month-bar i { color: var(--text3); font-size: 18px; }
+
+  .month-label { font-size: 13px; color: var(--text3); }
+
+  .month-bar select {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Syne', sans-serif;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+  }
+
+  .month-bar select option { background: #1a1a1a; color: var(--text); }
+
+  .month-dot {
+    margin-left: auto;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  /* metrics */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 2rem;
+  }
+
+  .metric {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    transition: border-color 0.2s;
+  }
+
+  .metric:hover { border-color: var(--border2); }
+
+  .metric-label {
+    font-size: 11px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .metric-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .metric-value.green { color: var(--accent); }
+  .metric-value.red { color: var(--red); }
+  .metric-value.amber { color: var(--amber); }
+
+  /* tabs */
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.25rem;
+  }
+
+  .tab {
+    padding: 10px 18px;
+    font-size: 13px;
+    color: var(--text3);
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.15s;
+  }
+
+  .tab:hover { color: var(--text2); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* student list */
+  .student-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .student-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.15s;
+    border-left-width: 3px;
+  }
+
+  .student-card:hover { border-color: var(--border2); background: var(--bg3); }
+  .student-card.paid { border-left-color: var(--accent); }
+  .student-card.pending { border-left-color: var(--amber); }
+  .student-card.overdue { border-left-color: var(--red); }
+
+  .avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    flex-shrink: 0;
+  }
+
+  .avatar.green { background: var(--green-dim); color: var(--accent); }
+  .avatar.amber { background: var(--amber-dim); color: var(--amber); }
+  .avatar.red { background: var(--red-dim); color: var(--red); }
+
+  .student-info { flex: 1; min-width: 0; }
+  .student-name { font-size: 14px; font-weight: 500; color: var(--text); }
+  .student-meta { font-size: 12px; color: var(--text3); margin-top: 3px; }
+
+  .student-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+  .student-value { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--text); }
+  .student-value span { font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--text3); font-weight: 400; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .badge.paid { background: var(--green-dim); color: var(--accent); }
+  .badge.pending { background: var(--amber-dim); color: var(--amber); }
+  .badge.overdue { background: var(--red-dim); color: var(--red); }
+
+  .student-actions { display: flex; gap: 6px; }
+
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--text3);
+  }
+
+  .icon-btn:hover { background: var(--bg4); border-color: var(--border2); color: var(--text); }
+  .icon-btn i { font-size: 14px; }
+  .icon-btn.danger:hover { background: var(--red-dim); border-color: rgba(255,91,91,0.3); color: var(--red); }
+
+  /* status dropdown */
+  .status-wrap { position: relative; }
+  .status-dropdown {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    right: 0;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 6px;
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 50;
+    min-width: 140px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  }
+  .status-dropdown.open { display: flex; }
+  .status-opt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    transition: background 0.12s;
+    color: var(--text2);
+  }
+  .status-opt:hover { background: var(--bg4); color: var(--text); }
+  .status-opt .dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+  .status-opt .dot.paid    { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+  .status-opt .dot.pending { background: var(--amber); }
+  .status-opt .dot.overdue { background: var(--red); }
+
+  /* history */
+  .history-student {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 8px;
+    overflow: hidden;
+    transition: border-color 0.15s;
+  }
+
+  .history-student:hover { border-color: var(--border2); }
+
+  .history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    cursor: pointer;
+  }
+
+  .history-name { font-size: 14px; font-weight: 500; color: var(--text); }
+  .history-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+  .history-body { display: none; padding: 0 18px 14px; }
+  .history-body.open { display: block; }
+
+  .history-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .hpill {
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .hpill.paid { background: var(--green-dim); color: var(--accent); }
+  .hpill.pending { background: var(--amber-dim); color: var(--amber); }
+  .hpill.overdue { background: var(--red-dim); color: var(--red); }
+  .hpill.none { background: var(--bg3); color: var(--text3); border: 1px solid var(--border); }
+
+  /* modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 1rem;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    width: 100%;
+    max-width: 420px;
+    animation: modalIn 0.2s ease both;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.96) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .field { margin-bottom: 14px; }
+
+  .field label {
+    display: block;
+    font-size: 12px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .field input, .field select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border2);
+    background: var(--bg3);
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .field select option { background: #1a1a1a; }
+  .field input:focus, .field select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200,241,53,0.1); }
+  .field input::placeholder { color: var(--text3); }
+
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+  }
+
+  /* wpp modal */
+  .wpp-modal {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    width: 100%;
+    max-width: 460px;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: modalIn 0.2s ease both;
+  }
+
+  .wpp-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+
+  .wpp-item:last-child { border-bottom: none; }
+  .wpp-name { font-size: 14px; color: var(--text); font-weight: 500; }
+  .wpp-meta { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+  /* empty */
+  .empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text3);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .empty i { font-size: 36px; display: block; margin-bottom: 12px; color: var(--bg4); }
+
+  /* responsive */
+  @media (max-width: 520px) {
+    .student-card { flex-wrap: wrap; }
+    .student-right { flex-direction: row; align-items: center; width: 100%; justify-content: space-between; }
+    .metrics { grid-template-columns: 1fr 1fr; }
+  }
+
+  .arrow-btn {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border2);
+    background: var(--bg3);
+    color: var(--text2);
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .arrow-btn:hover { background: var(--accent); border-color: var(--accent); color: #0a0a0a; }
+  .arrow-btn svg { display: block; }
+
+  /* login screen */
+  .login-screen {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 1.5rem;
+  }
+  .login-card {
+    width: 100%;
+    max-width: 360px;
+    animation: modalIn 0.3s ease both;
+  }
+  .login-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .login-brand-mark {
+    width: 48px;
+    height: 48px;
+    background: var(--accent);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .login-brand-mark svg { color: #0a0a0a; }
+  .login-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.03em;
+  }
+  .login-sub {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 2px;
+  }
+  .login-label {
+    font-size: 11px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .login-input-wrap {
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .login-input {
+    width: 100%;
+    padding: 14px 48px 14px 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border2);
+    background: var(--bg2);
+    color: var(--text);
+    font-size: 16px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.1em;
+  }
+  .login-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(200,241,53,0.1);
+  }
+  .login-input.error {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(255,91,91,0.1);
+    animation: shake 0.3s ease;
+  }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+  .login-eye {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text3);
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    transition: color 0.15s;
+  }
+  .login-eye:hover { color: var(--text2); }
+  .login-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: var(--radius);
+    border: none;
+    background: var(--accent);
+    color: #0a0a0a;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.01em;
+  }
+  .login-btn:hover { background: var(--accent-dark); }
+  .login-btn:active { transform: scale(0.98); }
+  .login-error {
+    font-size: 13px;
+    color: var(--red);
+    margin-top: 10px;
+    min-height: 20px;
+    text-align: center;
+  }
+  .login-footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text3);
+  }
+</style>
+</head>
+<body>
+
+
+<div class="login-screen" id="login-screen">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="login-brand-mark">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+      </div>
+      <div>
+        <div class="login-title">Reps</div>
+        <div class="login-sub">Controle de mensalidades</div>
+      </div>
+    </div>
+
+    <!-- SETUP (primeiro acesso) -->
+    <div id="setup-mode">
+      <div style="background:var(--accent-dim);border:1px solid rgba(200,241,53,0.2);border-radius:var(--radius);padding:12px 14px;margin-bottom:1.5rem">
+        <div style="font-size:13px;font-weight:500;color:var(--accent);margin-bottom:2px">Primeiro acesso</div>
+        <div style="font-size:12px;color:var(--text3)">Crie sua senha para proteger o app</div>
+      </div>
+      <label class="login-label">Crie sua senha</label>
+      <div class="login-input-wrap" style="margin-bottom:10px">
+        <input class="login-input" id="setup-pw1" type="password" placeholder="Mínimo 4 caracteres" onkeydown="if(event.key==='Enter')document.getElementById('setup-pw2').focus()" />
+        <button class="login-eye" onclick="toggleEyeId('setup-pw1','eye-s1')" aria-label="Mostrar senha">
+          <svg id="eye-s1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <label class="login-label">Confirme a senha</label>
+      <div class="login-input-wrap">
+        <input class="login-input" id="setup-pw2" type="password" placeholder="Repita a senha" onkeydown="if(event.key==='Enter')doSetup()" />
+        <button class="login-eye" onclick="toggleEyeId('setup-pw2','eye-s2')" aria-label="Mostrar senha">
+          <svg id="eye-s2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <button class="login-btn" onclick="doSetup()">Criar senha e entrar</button>
+      <div class="login-error" id="setup-error"></div>
+    </div>
+
+    <!-- LOGIN (acessos seguintes) -->
+    <div id="login-mode" style="display:none">
+      <label class="login-label">Senha de acesso</label>
+      <div class="login-input-wrap">
+        <input class="login-input" id="login-input" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()" autocomplete="current-password" />
+        <button class="login-eye" onclick="toggleEyeId('login-input','eye-login')" aria-label="Mostrar senha">
+          <svg id="eye-login" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <button class="login-btn" onclick="doLogin()">Entrar</button>
+      <div class="login-error" id="login-error"></div>
+    </div>
+
+    <div class="login-footer">Reps &copy; 2026 &nbsp;·&nbsp; Acesso restrito</div>
+  </div>
+</div>
+
+<!-- Modal alterar senha -->
+<div class="modal-overlay" id="change-pw-modal">
+  <div class="modal">
+    <div class="modal-title">Alterar senha</div>
+    <div class="field"><label>Senha atual</label><input id="cpw-old" type="password" placeholder="••••••••" /></div>
+    <div class="field"><label>Nova senha</label><input id="cpw-new1" type="password" placeholder="Mínimo 4 caracteres" /></div>
+    <div class="field"><label>Confirmar nova senha</label><input id="cpw-new2" type="password" placeholder="Repita a nova senha" /></div>
+    <div class="login-error" id="cpw-error" style="text-align:left;margin-top:0;margin-bottom:8px"></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeChangePw()">Cancelar</button>
+      <button class="btn btn-accent" onclick="doChangePw()">Salvar nova senha</button>
+    </div>
+  </div>
+</div>
+
+<div class="shell" id="main-shell" style="display:none">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></div>
+      <div>
+        <div class="brand-name">Reps</div>
+        <div class="brand-tag">Controle de mensalidades</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn" onclick="openWppModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.103 1.51 5.829L0 24l6.335-1.652A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.003-1.366l-.36-.214-3.733.979.995-3.638-.234-.374A9.818 9.818 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/></svg> Lembretes</button>
+      <button class="btn btn-accent" onclick="openModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Novo aluno</button>
+    </div>
+  </header>
+
+  <!-- Month bar -->
+  <div class="month-bar">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span class="month-label">Referência</span>
+    <button onclick="shiftMonth(-1)" class="arrow-btn" aria-label="Mês anterior"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <span id="month-display" style="font-family:&#39;Syne&#39;,sans-serif;font-size:14px;font-weight:600;min-width:150px;text-align:center;color:var(--text)"></span>
+    <button onclick="shiftMonth(1)" class="arrow-btn" aria-label="Próximo mês"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+    <div class="month-dot" id="today-dot" title="Mês atual" style="display:none"></div>
+  </div>
+
+  <!-- Metrics -->
+  <div class="metrics" id="metrics"></div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('alunos', this)">Alunos</button>
+    <button class="tab" onclick="switchTab('historico', this)">Histórico</button>
+  </div>
+
+  <div class="tab-content active" id="tab-alunos">
+    <div class="student-list" id="student-list"></div>
+  </div>
+
+  <div class="tab-content" id="tab-historico">
+    <div id="history-list"></div>
+  </div>
+
+</div>
+
+<!-- Add/Edit modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">Novo aluno</div>
+    <div class="field"><label>Nome completo</label><input id="f-name" type="text" placeholder="Ex: Ana Silva" /></div>
+    <div class="field"><label>Telefone WhatsApp</label><input id="f-phone" type="text" placeholder="Ex: 71999990000" /></div>
+    <div class="field"><label>Valor mensal (R$)</label><input id="f-value" type="number" placeholder="Ex: 350" /></div>
+    <div class="field"><label>Dia de vencimento</label><input id="f-due" type="number" min="1" max="31" placeholder="Ex: 10" /></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-accent" onclick="saveStudent()">Salvar aluno</button>
+    </div>
+  </div>
+</div>
+
+<!-- WhatsApp modal -->
+<div class="modal-overlay" id="wpp-modal">
+  <div class="wpp-modal">
+    <div class="modal-title">Lembretes via WhatsApp</div>
+    <div id="wpp-list"></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeWppModal()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+
+function sg(k, fb) { try { const v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : fb; } catch(e) { return fb; } }
+function ss(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+
+const DEMO = [
+  { id: 1, name: 'Ana Beatriz Souza',   phone: '71991110001', value: 380, due: 5  },
+  { id: 2, name: 'Carlos Mendes',        phone: '71992220002', value: 300, due: 10 },
+  { id: 3, name: 'Fernanda Lima',        phone: '71993330003', value: 420, due: 3  },
+  { id: 4, name: 'Rafael Costa',         phone: '71994440004', value: 350, due: 15 },
+  { id: 5, name: 'Juliana Rocha',        phone: '71995550005', value: 280, due: 8  },
+  { id: 6, name: 'Thiago Almeida',       phone: '71996660006', value: 400, due: 20 },
+  { id: 7, name: 'Mariana Ferreira',     phone: '71997770007', value: 320, due: 1  },
+];
+
+const DEMO_HIST = (() => {
+  const now = new Date();
+  const h = {};
+  const statuses = ['paid','paid','paid','overdue','pending','paid','paid'];
+  for (let offset = 0; offset < 5; offset++) {
+    const d = new Date(now.getFullYear(), now.getMonth() - offset, 1);
+    const k = mKey(d.getFullYear(), d.getMonth());
+    h[k] = {};
+    DEMO.forEach((s, i) => {
+      if (offset === 0) { h[k][s.id] = statuses[i]; }
+      else { h[k][s.id] = Math.random() > 0.2 ? 'paid' : (Math.random() > 0.5 ? 'pending' : 'overdue'); }
+    });
+  }
+  return h;
+})();
+
+let students = sg('reps_students', DEMO);
+let history  = sg('reps_history',  DEMO_HIST);
+let editId   = null;
+
+const now = new Date();
+let cur = sg('reps_month', { year: now.getFullYear(), month: now.getMonth() });
+
+
+const SVG_CHECK  = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+const SVG_CLOCK  = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
+const SVG_ALERT  = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+const SVG_PENCIL = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
+const SVG_TRASH  = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>`;
+
+function statusIcon(s) {
+  return s === 'paid' ? SVG_CHECK : s === 'overdue' ? SVG_ALERT : SVG_CLOCK;
+}
+
+function mKey(y, m) { return y + '-' + String(m).padStart(2,'0'); }
+function curKey() { return mKey(cur.year, cur.month); }
+function getStatus(id, key) { return (history[key] && history[key][id]) || 'pending'; }
+function setStatus(id, key, s) { if (!history[key]) history[key] = {}; history[key][id] = s; ss('reps_history', history); }
+function save() { ss('reps_students', students); ss('reps_month', cur); }
+function initials(n) { return n.split(' ').slice(0,2).map(x=>x[0]).join('').toUpperCase(); }
+function avatarCls(s) { return s==='paid'?'green':s==='pending'?'amber':'red'; }
+function statusLabel(s) { return s==='paid'?'Pago':s==='pending'?'Pendente':'Em atraso'; }
+function fmt(v) { return 'R$ ' + Number(v).toLocaleString('pt-BR', {minimumFractionDigits:0}); }
+
+function shiftMonth(dir) {
+  let m = cur.month + dir;
+  let y = cur.year;
+  if (m > 11) { m = 0; y++; }
+  if (m < 0)  { m = 11; y--; }
+  cur = { year: y, month: m };
+  save(); updateMonthDisplay(); render();
+}
+
+function updateMonthDisplay() {
+  document.getElementById('month-display').textContent = MONTHS[cur.month] + ' ' + cur.year;
+  const isCurrentMonth = cur.year === now.getFullYear() && cur.month === now.getMonth();
+  document.getElementById('today-dot').style.display = isCurrentMonth ? 'block' : 'none';
+}
+
+function switchTab(name, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+function render() {
+  const key = curKey();
+  const withStatus = students.map(s => ({ ...s, status: getStatus(s.id, key) }));
+  const paid    = withStatus.filter(s => s.status === 'paid');
+  const pending = withStatus.filter(s => s.status === 'pending');
+  const overdue = withStatus.filter(s => s.status === 'overdue');
+  const recebido = paid.reduce((a,s) => a + Number(s.value), 0);
+  const aReceber = [...pending, ...overdue].reduce((a,s) => a + Number(s.value), 0);
+
+  document.getElementById('metrics').innerHTML = `
+    <div class="metric">
+      <div class="metric-label">Total de alunos</div>
+      <div class="metric-value">${students.length}</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Recebido em ${MONTHS[cur.month]}</div>
+      <div class="metric-value green">${fmt(recebido)}</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">A receber</div>
+      <div class="metric-value amber">${fmt(aReceber)}</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Em atraso</div>
+      <div class="metric-value red">${overdue.length} aluno${overdue.length!==1?'s':''}</div>
+    </div>
+  `;
+
+  const order = { overdue:0, pending:1, paid:2 };
+  const sorted = [...withStatus].sort((a,b) => order[a.status] - order[b.status]);
+
+  if (!sorted.length) {
+    document.getElementById('student-list').innerHTML = `
+      <div class="empty">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        Nenhum aluno cadastrado ainda.<br>Clique em "Novo aluno" para começar.
+      </div>`;
+  } else {
+    document.getElementById('student-list').innerHTML = sorted.map(s => `
+      <div class="student-card ${s.status}">
+        <div class="avatar ${avatarCls(s.status)}">${initials(s.name)}</div>
+        <div class="student-info">
+          <div class="student-name">${s.name}</div>
+          <div class="student-meta">Vence dia ${s.due} &nbsp;·&nbsp; ${s.phone}</div>
+        </div>
+        <div class="student-right">
+          <div class="student-value">${fmt(s.value)}<span>/mês</span></div>
+          <span class="badge ${s.status}">${statusLabel(s.status)}</span>
+          <div class="student-actions">
+            <div class="status-wrap">
+              <button class="icon-btn" title="Alterar status" onclick="toggleStatusDrop(event,${s.id})">${statusIcon(s.status)}</button>
+              <div class="status-dropdown" id="sdrop-${s.id}">
+                <button class="status-opt" onclick="pickStatus(${s.id},'paid')">  <span class="dot paid"></span>  Pago</button>
+                <button class="status-opt" onclick="pickStatus(${s.id},'pending')"><span class="dot pending"></span>Pendente</button>
+                <button class="status-opt" onclick="pickStatus(${s.id},'overdue')"><span class="dot overdue"></span>Em atraso</button>
+              </div>
+            </div>
+            <button class="icon-btn" title="Editar" onclick="editStudent(${s.id})">${SVG_PENCIL}</button>
+            <button class="icon-btn danger" title="Remover" onclick="removeStudent(${s.id})">${SVG_TRASH}</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  renderHistory();
+}
+
+function toggleStatusDrop(e, id) {
+  e.stopPropagation();
+  const drop = document.getElementById('sdrop-' + id);
+  const isOpen = drop.classList.contains('open');
+  closeAllDrops();
+  if (!isOpen) drop.classList.add('open');
+}
+
+function pickStatus(id, status) {
+  setStatus(id, curKey(), status);
+  closeAllDrops();
+  render();
+}
+
+function closeAllDrops() {
+  document.querySelectorAll('.status-dropdown').forEach(d => d.classList.remove('open'));
+}
+
+function renderHistory() {
+  if (!students.length) {
+    document.getElementById('history-list').innerHTML = '<div class="empty"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Nenhum aluno cadastrado.</div>';
+    return;
+  }
+
+  const last6 = [];
+  for (let i = 0; i < 6; i++) {
+    const d = new Date(cur.year, cur.month - i, 1);
+    last6.push({ key: mKey(d.getFullYear(), d.getMonth()), label: MONTHS[d.getMonth()].slice(0,3) + ' ' + String(d.getFullYear()).slice(2) });
+  }
+
+  document.getElementById('history-list').innerHTML = students.map((s, idx) => {
+    const pills = last6.map(({ key, label }) => {
+      const st = history[key] && history[key][s.id] ? history[key][s.id] : 'none';
+      return `<span class="hpill ${st}">${label}</span>`;
+    }).join('');
+    const paid6 = last6.filter(({ key }) => history[key] && history[key][s.id] === 'paid').length;
+    return `
+      <div class="history-student">
+        <div class="history-header" onclick="toggleHist('hb${idx}')">
+          <div>
+            <div class="history-name">${s.name}</div>
+            <div class="history-sub">${paid6} de 6 meses pagos</div>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="history-body" id="hb${idx}">
+          <div class="history-pills">${pills}</div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function toggleHist(id) { document.getElementById(id).classList.toggle('open'); }
+
+function openModal(id=null) {
+  editId = id;
+  document.getElementById('modal-title').textContent = id ? 'Editar aluno' : 'Novo aluno';
+  if (id) {
+    const s = students.find(x => x.id === id);
+    document.getElementById('f-name').value  = s.name;
+    document.getElementById('f-phone').value = s.phone;
+    document.getElementById('f-value').value = s.value;
+    document.getElementById('f-due').value   = s.due;
+  } else {
+    ['f-name','f-phone','f-value','f-due'].forEach(id => document.getElementById(id).value = '');
+  }
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function editStudent(id) { openModal(id); }
+
+function saveStudent() {
+  const name  = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const value = document.getElementById('f-value').value;
+  const due   = document.getElementById('f-due').value;
+  if (!name || !value || !due) { alert('Preencha nome, valor e dia de vencimento.'); return; }
+  if (editId) {
+    Object.assign(students.find(x => x.id === editId), { name, phone, value: Number(value), due: Number(due) });
+  } else {
+    students.push({ id: Date.now(), name, phone, value: Number(value), due: Number(due) });
+  }
+  save(); closeModal(); render();
+}
+
+function removeStudent(id) {
+  if (!confirm('Remover este aluno? O histórico também será apagado.')) return;
+  students = students.filter(x => x.id !== id);
+  Object.keys(history).forEach(k => { if (history[k]) delete history[k][id]; });
+  save(); ss('reps_history', history); render();
+}
+
+function openWppModal() {
+  const key = curKey();
+  const targets = students.filter(s => getStatus(s.id, key) !== 'paid');
+  const list = document.getElementById('wpp-list');
+  if (!targets.length) {
+    list.innerHTML = `<div style="color:var(--text3);font-size:14px;padding:1rem 0;text-align:center">
+      Todos os alunos estão em dia em ${MONTHS[cur.month]}! 🎉</div>`;
+  } else {
+    list.innerHTML = targets.map(s => {
+      const st  = getStatus(s.id, key);
+      const phone = s.phone.replace(/\D/g,'');
+      const msg = encodeURIComponent(`Olá ${s.name.split(' ')[0]}! 👋\n\nLembrete: sua mensalidade de ${fmt(s.value)} referente a ${MONTHS[cur.month]} vence no dia ${s.due}.\n\nQualquer dúvida, é só falar! 💪`);
+      return `
+        <div class="wpp-item">
+          <div>
+            <div class="wpp-name">${s.name}</div>
+            <div class="wpp-meta">Vence dia ${s.due} · ${fmt(s.value)} · <span class="badge ${st}" style="font-size:10px;padding:2px 8px">${statusLabel(st)}</span></div>
+          </div>
+          <a href="https://wa.me/55${phone}?text=${msg}" target="_blank" class="btn btn-wpp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.103 1.51 5.829L0 24l6.335-1.652A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.003-1.366l-.36-.214-3.733.979.995-3.638-.234-.374A9.818 9.818 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/></svg> Enviar
+          </a>
+        </div>`;
+    }).join('');
+  }
+  document.getElementById('wpp-modal').classList.add('open');
+}
+
+function closeWppModal() { document.getElementById('wpp-modal').classList.remove('open'); }
+
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) { closeModal(); closeWppModal(); closeChangePw(); } });
+});
+
+document.addEventListener('click', () => closeAllDrops());
+initLogin();
+
+updateMonthDisplay();
+render();
+
+// ── LOGIN ──────────────────────────────────────────
+const EYE_OPEN   = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+const EYE_CLOSED = '<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>';
+
+function initLogin() {
+  const saved = localStorage.getItem('reps_pw');
+  if (saved) {
+    document.getElementById('setup-mode').style.display = 'none';
+    document.getElementById('login-mode').style.display = 'block';
+  }
+}
+
+function unlockApp() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('main-shell').style.display = 'block';
+}
+
+function shakeInput(id, errId, msg) {
+  const inp = document.getElementById(id);
+  inp.classList.add('error');
+  document.getElementById(errId).textContent = msg;
+  inp.value = '';
+  setTimeout(() => inp.classList.remove('error'), 400);
+}
+
+function doSetup() {
+  const pw1 = document.getElementById('setup-pw1').value;
+  const pw2 = document.getElementById('setup-pw2').value;
+  if (pw1.length < 4) { shakeInput('setup-pw1','setup-error','A senha precisa ter pelo menos 4 caracteres.'); return; }
+  if (pw1 !== pw2)    { shakeInput('setup-pw2','setup-error','As senhas não coincidem.'); return; }
+  localStorage.setItem('reps_pw', pw1);
+  unlockApp();
+}
+
+function doLogin() {
+  const val = document.getElementById('login-input').value;
+  const saved = localStorage.getItem('reps_pw');
+  if (val === saved) {
+    document.getElementById('login-error').textContent = '';
+    unlockApp();
+  } else {
+    shakeInput('login-input','login-error','Senha incorreta. Tente novamente.');
+  }
+}
+
+function toggleEyeId(inputId, iconId) {
+  const inp  = document.getElementById(inputId);
+  const icon = document.getElementById(iconId);
+  if (inp.type === 'password') { inp.type = 'text';     icon.innerHTML = EYE_CLOSED; }
+  else                         { inp.type = 'password'; icon.innerHTML = EYE_OPEN;   }
+}
+
+function openChangePw()  { document.getElementById('change-pw-modal').classList.add('open'); }
+function closeChangePw() {
+  document.getElementById('change-pw-modal').classList.remove('open');
+  ['cpw-old','cpw-new1','cpw-new2'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('cpw-error').textContent = '';
+}
+
+function doChangePw() {
+  const old  = document.getElementById('cpw-old').value;
+  const new1 = document.getElementById('cpw-new1').value;
+  const new2 = document.getElementById('cpw-new2').value;
+  const saved = localStorage.getItem('reps_pw');
+  const err = document.getElementById('cpw-error');
+  if (old !== saved)    { err.textContent = 'Senha atual incorreta.'; return; }
+  if (new1.length < 4)  { err.textContent = 'A nova senha precisa ter pelo menos 4 caracteres.'; return; }
+  if (new1 !== new2)    { err.textContent = 'As senhas não coincidem.'; return; }
+  localStorage.setItem('reps_pw', new1);
+  closeChangePw();
+  alert('Senha alterada com sucesso!');
+}
+// ───────────────────────────────────────────────────
+
+</script>
+</body>
+</html>
